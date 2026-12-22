@@ -70,7 +70,7 @@ nav.tabs a.active{color:var(--accent);background:var(--accent-soft)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
   padding:16px;box-shadow:var(--shadow);margin:12px 0}
 .card h3{font-size:17px;margin-bottom:6px}
-.card p{margin:0;color:var(--muted);font-size:14.5px}
+.card p{margin:0;color:var(--muted);font-size:14.5px;overflow-wrap:anywhere}
 .sec-title{font-family:var(--serif);font-size:21px;margin:26px 0 4px;letter-spacing:-.01em}
 .sec-sub{color:var(--muted);font-size:13.5px;margin:0 0 10px}
 
@@ -129,8 +129,9 @@ nav.tabs a.active{color:var(--accent);background:var(--accent-soft)}
 /* grammar */
 .rule{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);
   border-radius:10px;padding:11px 13px;margin:8px 0;font-size:14.5px;line-height:1.55}
-.rule b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;
-  color:var(--accent);margin-bottom:3px}
+.rule .k{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--accent);margin-bottom:3px;font-weight:800}
+.rule b{color:var(--accent);font-weight:700}
 .rule code{background:var(--accent-soft);color:var(--accent);padding:1px 5px;border-radius:5px;
   font-size:13.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .drill{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;
@@ -189,7 +190,7 @@ h2.dt{font-size:25px;letter-spacing:-.02em;margin:2px 0 2px}
   border-radius:99px;padding:3px 9px}
 h4.sub{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
   margin:20px 0 8px;font-family:var(--sans);font-weight:800}
-.sticky-cta{position:sticky;bottom:74px;display:flex;justify-content:flex-end;padding-right:2px}
+.sticky-cta{display:none}
 .totop{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 12px;
   font-size:12px;font-weight:700;color:var(--muted);box-shadow:var(--shadow);cursor:pointer}
 @media(min-width:720px){
@@ -198,6 +199,7 @@ h4.sub{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--
     justify-content:center;gap:8px;padding:6px 0;background:var(--paper);backdrop-filter:blur(10px)}
   nav.tabs a{flex-direction:row;gap:7px;font-size:13px;padding:7px 14px}
   body{padding-bottom:40px}
+  .sticky-cta{position:fixed;right:22px;bottom:22px;display:flex;justify-content:flex-end}
 }
 </style>
 </head>
@@ -384,7 +386,7 @@ function viewGrammar(){
     </div>`).join('');
   D.grammar.forEach((g,gi)=>{
     h += `<h2 class="sec-title">${esc(g.name)}</h2><p class="sec-sub">${g.marks} marks</p>`;
-    h += g.rules.map(([k,v])=>`<div class="rule"><b>${esc(k)}</b>${v}</div>`).join('');
+    h += g.rules.map(([k,v])=>`<div class="rule"><span class="k">${esc(k)}</span>${v}</div>`).join('');
     h += `<details ${gi===0?'open':''}><summary>Drills — ${g.drills.length} items</summary><div class="body">`;
     h += g.drills.map((d,di)=>`<div class="drill" id="d-${gi}-${di}">
         <div class="qq">${esc(d.q)}</div>
