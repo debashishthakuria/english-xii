@@ -287,6 +287,11 @@ function viewHome(){
         <p style="margin-top:6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:800;color:var(--muted)">${esc(s.qs)}</p>
       </div>`).join('')}
 
+    <h2 class="sec-title">All fourteen in one line each</h2>
+    <p class="sec-sub">The last thing to read before you go in. Tap any line for the full chapter.</p>
+    <div class="card">${ALL_LIT.map(c=>`<div class="kv" style="align-items:flex-start;cursor:pointer" onclick="location.hash='#/c/${c.id}'">
+        <b style="min-width:0;width:104px">${esc(c.title)}</b><span style="font-size:13.5px">${esc(c.tagline||'')}</span></div>`).join('')}</div>
+
     <h2 class="sec-title">In the exam hall</h2>
     <p class="sec-sub">Minutes on the clock, 3 hours.</p>
     <div class="card">${p.timeplan.map(([t,d])=>`<div class="step"><div class="tm">${esc(t)}</div>
