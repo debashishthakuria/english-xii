@@ -47,6 +47,20 @@ header.top{
 .pill:hover{border-color:var(--accent);color:var(--accent)}
 .pill.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 
+/* subject hub */
+.subj{background:var(--card);border-bottom:1px solid var(--line)}
+.subj-in{max-width:760px;margin:0 auto;display:flex;gap:6px;align-items:center;
+  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  padding:7px 14px;scroll-snap-type:x proximity}
+.subj-in::-webkit-scrollbar{display:none}
+.s-chip{flex:none;display:inline-flex;align-items:baseline;gap:5px;font-size:11.5px;
+  font-weight:700;letter-spacing:.01em;padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line);color:var(--muted);white-space:nowrap;scroll-snap-align:start}
+.s-chip .dt{font-size:10px;font-weight:700;opacity:.7}
+.s-chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+html[data-theme="dark"] .s-chip.on{color:#08110f}
+.s-chip.off{opacity:.5;border-style:dashed;cursor:default}
+
 /* nav */
 nav.tabs{
   position:fixed;bottom:0;left:0;right:0;z-index:50;background:var(--card);
@@ -59,8 +73,8 @@ nav.tabs a .ic{font-size:18px;line-height:1}
 nav.tabs a.active{color:var(--accent);background:var(--accent-soft)}
 
 /* hero */
-.hero{padding:22px 0 8px}
-.hero h1{font-size:30px;letter-spacing:-.02em}
+.hero{padding:16px 0 8px}
+.hero h1{font-size:28px;letter-spacing:-.02em}
 .hero p{color:var(--muted);margin:8px 0 0;font-size:15px}
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--warm-soft);color:var(--warm);
   border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;letter-spacing:.04em;
@@ -239,9 +253,32 @@ function stats(){
   return {total, ok};
 }
 
+/* ── Subject hub ──────────────────────────────────────────────────────────────
+   One row of chips at the top of every page. To put a subject live, set its url.
+   Nothing else needs to change: url:null renders as "not ready", never a dead link.
+   Maths is the next one up - paste its URL here when the site exists.            */
+const SUBJECTS = [
+  {name:'English',              short:'English',   date:'',       url:'#/', live:true},
+  {name:'Maths',                short:'Maths',     date:'23 Dec', url:null},
+  {name:'Chemistry',            short:'Chemistry', date:'24 Dec', url:null},
+  {name:'Alternative English',  short:'Alt. Eng',  date:'26 Dec', url:null},
+  {name:'Computer Science',     short:'Comp. Sci', date:'28 Dec', url:null},
+  {name:'Physics',              short:'Physics',   date:'29 Dec', url:null}
+];
+
+function subjectBar(){
+  const chips = SUBJECTS.map(x=>{
+    const label = `<span>${esc(x.short)}</span>${x.date?`<span class="dt">${esc(x.date)}</span>`:''}`;
+    if(x.live) return `<span class="s-chip on" aria-current="page">${label}</span>`;
+    if(x.url)  return `<a class="s-chip" href="${esc(x.url)}" title="${esc(x.name)}">${label}</a>`;
+    return `<span class="s-chip off" title="${esc(x.name)} - not ready yet">${label}</span>`;
+  }).join('');
+  return `<div class="subj"><div class="subj-in" aria-label="Subjects">${chips}</div></div>`;
+}
+
 function header(){
   const s=stats();
-  return `<header class="top"><div class="top-in">
+  return subjectBar()+`<header class="top"><div class="top-in">
     <div class="brand">English XII<small>AHSEC · cram sheet</small></div>
     <button class="pill" id="themeBtn" onclick="toggleTheme()">☾</button>
     <button class="pill" onclick="location.hash='#/progress'">${s.ok}/${s.total} ✓</button>
