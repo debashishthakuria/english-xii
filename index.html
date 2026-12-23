@@ -462,22 +462,23 @@ function viewSolved(){
   </div>`;
 
   S.sections.forEach(sec=>{
+    const sc=sec.code;
     h += `<h2 class="sec-title">Section ${esc(sec.code)} — ${esc(sec.name)} <span style="color:var(--warm);font-size:13px;font-weight:800">${sec.marks} marks</span></h2>
       <p class="sec-sub">${esc(sec.sub)}</p>`;
     sec.items.forEach((it,ii)=>{
       h += `<div class="card"><h3 style="font-size:16px">Q${esc(it.n)} <span style="color:var(--warm);font-size:12px;font-weight:800">· ${esc(it.marks)}</span></h3>
         <p style="font-size:14px;color:var(--ink);margin-top:6px">${esc(it.head)}</p></div>`;
       if(it.a){
-        h += `<div class="qa" id="sq-${ii}">
-          <div class="q" onclick="toggleEl('sq-${ii}')"><span class="m">${esc(it.marks.split(' ')[0])}</span><span>Model answer</span></div>
+        h += `<div class="qa" id="sq-${sc}-${ii}">
+          <div class="q" onclick="toggleEl('sq-${sc}-${ii}')"><span class="m">${esc(it.marks.split(' ')[0])}</span><span>Model answer</span></div>
           <div class="a"><div class="model" style="border:none;background:transparent;padding:0;margin:0">${esc(it.a)}</div>
           ${it.why?`<div style="margin-top:10px;font-size:13.5px;color:var(--muted)"><b style="color:var(--accent)">Why this gets the marks:</b> ${esc(it.why)}</div>`:''}</div>
         </div>`;
       }
       if(it.sub){
         it.sub.forEach((sb,j)=>{
-          h += `<div class="qa" id="sq-${ii}-${j}">
-            <div class="q" onclick="toggleEl('sq-${ii}-${j}')"><span class="m">${esc(sb.m)}</span><span>${esc(sb.q)}</span></div>
+          h += `<div class="qa" id="sq-${sc}-${ii}-${j}">
+            <div class="q" onclick="toggleEl('sq-${sc}-${ii}-${j}')"><span class="m">${esc(sb.m)}</span><span>${esc(sb.q)}</span></div>
             <div class="a">${sb.a.indexOf('\n')>-1?`<div class="model" style="border:none;background:transparent;padding:0;margin:0">${esc(sb.a)}</div>`:esc(sb.a)}
             ${sb.why?`<div style="margin-top:8px;font-size:13px;color:var(--muted)">${esc(sb.why)}</div>`:''}
             ${sb.flag?`<div style="margin-top:8px;font-size:12px;color:var(--warm);font-weight:700">⚠ ${esc(sb.flag)}</div>`:''}</div>
@@ -485,8 +486,8 @@ function viewSolved(){
         });
       }
       if(it.alt){
-        h += `<div class="qa" id="alt-${ii}">
-          <div class="q" onclick="toggleEl('alt-${ii}')"><span class="m">OR</span><span>${esc(it.alt.head)}</span></div>
+        h += `<div class="qa" id="alt-${sc}-${ii}">
+          <div class="q" onclick="toggleEl('alt-${sc}-${ii}')"><span class="m">OR</span><span>${esc(it.alt.head)}</span></div>
           <div class="a"><div class="model" style="border:none;background:transparent;padding:0;margin:0">${esc(it.alt.a)}</div></div>
         </div>`;
       }
